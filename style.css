@@ -1,0 +1,115 @@
+/* Geral */
+body {
+    font-family:'Times New Roman', Times, serif;
+    background-color: rgb(252, 235, 240);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título */
+h1 {
+    margin-bottom: 30px;
+    font-size: 45px;
+    color: rgb(254, 105, 140);
+    text-shadow: 1px 1px 3px rgb(219, 102, 129);
+}
+
+/* Bloco adicionar tarefa */
+#add-tarefa-bloco {
+    display: flex;
+    align-items: center;
+    background-color: rgb(252, 196, 221);
+    padding: 20px 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 8px rgba(0,0,0,0.1);
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Campos dentro do bloco */
+#add-tarefa-bloco input[type="text"],
+#add-tarefa-bloco input[type="date"] {
+    padding: 10px 12px;
+    border: 1px solid rgb(245, 204, 211);
+    border-radius: 15px;
+    outline: none;
+    font-size: 16px;
+    flex-grow: 1;
+}
+
+#add-tarefa-bloco button {
+    padding: 10px 20px;
+    border: none;
+    background-color: rgb(255, 87, 124);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+#add-tarefa-bloco button:hover {
+    background-color:  rgb(217, 91, 120);
+}
+
+/* Lista de tarefas */
+#Lista-De-Tarefas {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Cada tarefa */
+#Lista-De-Tarefas div {
+    background-color: rgb(255, 208, 221);
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+#Lista-De-Tarefas div:hover {
+    transform: translateY(-2px);
+}
+
+/* Checkbox */
+#Lista-De-Tarefas input[type="checkbox"] {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+    accent-color: rgb(220, 255, 214);
+}
+
+/* Texto da tarefa */
+#Lista-De-Tarefas span {
+    flex-grow: 1;
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+}
+
+#Lista-De-Tarefas span.concluida {
+    text-decoration: line-through;
+    color: rgb(0, 0, 0);
+    font-style: italic;
+}
+
+/* Botão de apagar */
+#Lista-De-Tarefas button {
+    background-color: transparent;
+    color: #FF4D6D;
+    font-size: 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#Lista-De-Tarefas button:hover {
+    color: #FF1F50;
+}

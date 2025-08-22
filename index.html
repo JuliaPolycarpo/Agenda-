@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENDA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>TO DO</h1>
+
+    <!-- Bloco de adicionar tarefa -->
+    <div id="add-tarefa-bloco">
+        <input id="tarefa" type="text" placeholder="Escreva suas tarefas">
+        <input id="seleciona-data" type="date">
+        <button onclick="adicionarTarefa()">Adicionar</button>
+    </div>
+
+    <!-- Área onde as tarefas serão exibidas -->
+    <div id="Lista-De-Tarefas"></div>
+
+    <script>
+        let afazeres;
+        const afazeresSalvos = JSON.parse(localStorage.getItem("afazeres"));
+
+        if (Array.isArray(afazeresSalvos)) {
+            afazeres = afazeresSalvos;
+        } else {
+            afazeres = [];
+        }
+
+        const salvarTarefa = () => localStorage.setItem("afazeres", JSON.stringify(afazeres));
+        salvarTarefa();
+
+        const renderizar = () => {
+            document.getElementById("Lista-De-Tarefas").innerHTML = "";
+
+            afazeres.forEach((tarefa) => {
+                const elemento = document.createElement('div');
+                elemento.style = "margin-bottom: 10px;";
+
+                const check = document.createElement("input");
+                check.type = "checkbox";
+                check.checked = tarefa.concluida || false;
+                check.onchange = () => {
+                    tarefa.concluida = check.checked;
+                    salvarTarefa();
+                    renderizar();
+                };
+
+                const textoTarefa = document.createElement("span");
+                textoTarefa.innerText = tarefa.nome + " " + tarefa.data;
+                if (tarefa.concluida) {
+                    textoTarefa.style.textDecoration = "line-through";
+                    textoTarefa.style.color = "gray";
+                }
+
+                const botaoApagar = document.createElement("button");
+                botaoApagar.innerText = "🗑️";
+                botaoApagar.style = "margin-left: 15px";
+                botaoApagar.id = tarefa.id;
+                botaoApagar.onclick = apagarTarefa;
+
+                elemento.appendChild(check);
+                elemento.appendChild(textoTarefa);
+                elemento.appendChild(botaoApagar);
+
+                document.getElementById('Lista-De-Tarefas').appendChild(elemento);
+            });
+        };
+
+        const adicionarTarefa = () => {
+            const campoTarefa = document.getElementById("tarefa");
+            const tarefa = campoTarefa.value;
+
+            const campoData = document.getElementById("seleciona-data");
+            const prazo = campoData.value;
+
+            const cron = "" + new Date().getTime();
+
+            afazeres.push({
+                nome: tarefa,
+                data: prazo,
+                id: cron,
+                concluida: false
+            });
+
+            salvarTarefa();
+            renderizar();
+        };
+
+        const apagarTarefa = (evento) => {
+            const botaoApagar = evento.target;
+            const idSerApagado = botaoApagar.id;
+
+            afazeres = afazeres.filter((tarefa) => tarefa.id !== idSerApagado);
+
+            salvarTarefa();
+            renderizar();
+        };
+
+        renderizar();
+    </script>
+</body>
+</html>
